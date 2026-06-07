@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIXSZZ SENSI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #05010a; color: #ffffff; overflow-x: hidden; }
+        
+        :root { 
+            --primary: #9d00ff; 
+            --primary-dark: #4b0082;
+            --bg-dark: #0a0212;
+            --bg-card: #0d0316;
+            --border-glow: rgba(157, 0, 255, 0.3);
+            --text-gray: #a0a0a0;
+        }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+        /* ANIMAÇÕES DE INTRODUÇÃO */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideRight { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+
+        .anim-fade { animation: fadeIn 1.5s ease-out forwards; }
+        .anim-slide-up { opacity: 0; animation: slideUp 0.8s ease-out forwards; }
+        .anim-slide-right { opacity: 0; animation: slideRight 0.8s ease-out forwards; }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+
+        /* HEADER */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background-color: rgba(5, 1, 10, 0.95); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-glow); }
+        .logo-nav { display: flex; align-items: center; gap: 40px; }
+        .logo { font-size: 24px; font-weight: 900; color: #fff; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo span { color: var(--primary); font-size: 28px; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { color: var(--text-gray); text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.3s; text-transform: uppercase; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .btn-entrar { border: 1px solid var(--primary); color: #fff; background: transparent; padding: 8px 20px; border-radius: 5px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+        .btn-entrar:hover { background: var(--primary); box-shadow: 0 0 15px rgba(157,0,255,0.4); }
+
+        .page-container { margin-top: 80px; }
+        
+        /* HERO SECTION */
+        .hero { display: flex; align-items: center; justify-content: space-between; padding: 60px 5%; background: radial-gradient(circle at right, #1f0438 0%, #05010a 60%); min-height: 70vh; flex-wrap: wrap; }
+        .hero-text { max-width: 600px; }
+        .sub-badge { color: var(--primary); font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; display: block; }
+        .hero h1 { font-size: 4rem; font-weight: 900; line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; }
+        .hero h1 span { color: var(--primary); text-shadow: 0 0 20px rgba(157,0,255,0.5); }
+        .hero p { color: var(--text-gray); font-size: 1.1rem; line-height: 1.6; margin-bottom: 30px; max-width: 450px; }
+        .btn-primary { background: var(--primary); color: #fff; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 1rem; box-shadow: 0 0 20px rgba(157,0,255,0.4); display: inline-flex; align-items: center; gap: 10px; border: none; cursor: pointer; transition: 0.3s; }
+        .btn-primary:hover { box-shadow: 0 0 30px rgba(157,0,255,0.7); transform: translateY(-2px); }
+        
+        .hero-image { flex: 1; display: flex; justify-content: center; position: relative; animation: float 6s ease-in-out infinite; }
+        .hero-image .big-n { font-size: 15rem; font-weight: 900; color: transparent; -webkit-text-stroke: 4px #ccc; position: relative; text-shadow: 0 0 50px rgba(157,0,255,0.4); }
+        .hero-image .big-n::after { content: 'N'; position: absolute; left: 0; top: 0; color: transparent; -webkit-text-stroke: 2px var(--primary); filter: blur(5px); }
+
+        /* BENEFITS */
+        .benefits-wrapper { padding: 0 5%; margin-top: -30px; position: relative; z-index: 10; }
+        .benefits { display: flex; justify-content: space-between; background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 12px; padding: 30px; flex-wrap: wrap; gap: 20px; }
+        .benefit-item { display: flex; align-items: center; gap: 15px; }
+        .benefit-item i { font-size: 2rem; color: var(--primary); }
+        .benefit-item h4 { font-size: 1rem; margin-bottom: 5px; }
+        .benefit-item p { color: var(--text-gray); font-size: 0.85rem; }
+
+        /* CATEGORIES */
+        .categories-section { padding: 80px 5%; }
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+        .section-header h2 { font-size: 2rem; font-weight: 800; text-transform: uppercase; }
+        .section-header .sub-badge { margin-bottom: 5px; }
+        .btn-outline { background: transparent; border: 1px solid var(--text-gray); color: #fff; padding: 10px 20px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.3s; }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .cat-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 30px 20px; text-align: center; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; align-items: center; }
+        .cat-card:hover { border-color: var(--primary); box-shadow: 0 0 25px rgba(157,0,255,0.15); transform: translateY(-5px); }
+        .cat-icon-wrap { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; background: radial-gradient(circle, rgba(157,0,255,0.2) 0%, transparent 70%); transition: 0.3s; }
+        .cat-card:hover .cat-icon-wrap { transform: scale(1.1); }
+        .cat-card i { font-size: 2.5rem; color: var(--primary); filter: drop-shadow(0 0 10px var(--primary)); }
+        .cat-card h3 { font-size: 1.2rem; margin-bottom: 10px; text-transform: uppercase; }
+        .cat-card p { color: var(--text-gray); font-size: 0.85rem; margin-bottom: 20px; }
+        .cat-badge { background: rgba(157,0,255,0.1); color: var(--primary); border: 1px solid var(--border-glow); padding: 5px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+
+        /* PRODUTOS PAGE */
+        #produtos-page { display: none; padding: 40px 5%; animation: fadeIn 0.5s ease-out; }
+        .product-card { background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 12px; padding: 25px; transition: 0.3s; }
+        .product-card:hover { box-shadow: 0 0 20px rgba(157,0,255,0.2); transform: translateY(-5px); }
+        .product-badge { background: rgba(157,0,255,0.2); color: #fff; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; display: inline-block; margin-bottom: 15px; border: 1px solid var(--primary); }
+        .btn-comprar { background: var(--primary); color: white; padding: 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 20px; text-transform: uppercase; transition: 0.3s; }
+        .btn-comprar:hover { background: #b033ff; box-shadow: 0 0 15px rgba(157,0,255,0.5); }
+        .divider-container { display: flex; align-items: center; margin: 40px 0; }
+        .divider-container::before, .divider-container::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-glow); }
+        .divider-container span { margin: 0 20px; font-weight: 900; color: var(--primary); font-size: 1.5rem; text-transform: uppercase; }
+
+        /* SEÇÕES EXTRAS (Para o scroll funcionar) */
+        .info-section { padding: 60px 5%; text-align: center; border-top: 1px solid var(--border-glow); margin-top: 40px; }
+        .info-section h2 { color: var(--primary); margin-bottom: 15px; }
+
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .hero { flex-direction: column; text-align: center; }
+            .hero-text { margin-bottom: 40px; }
+            .hero-text p { margin: 0 auto 30px auto; }
+            .benefits { flex-direction: column; align-items: flex-start; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="anim-fade">
+        <div class="logo-nav">
+            <div class="logo" onclick="window.scrollTo(0,0)"><span>N</span> NIXSZZ</div>
+            <div class="nav-links">
+                <a href="#" onclick="voltarHome()" class="active">Início</a>
+                <a href="#categorias" onclick="voltarHome()">Produtos</a>
+                <a href="#como-funciona" onclick="voltarHome()">Como Funciona</a>
+                <a href="#depoimentos" onclick="voltarHome()">Depoimentos</a>
+                <a href="#suporte" onclick="voltarHome()">Suporte</a>
+            </div>
+        </div>
+        <div class="header-actions">
+            <i class="fa-solid fa-cart-shopping" style="cursor:pointer;" onclick="alert('Seu carrinho está vazio.')"></i>
+            <button class="btn-entrar" onclick="alert('Sistema de login em manutenção!')"><i class="fa-regular fa-user"></i> Entrar</button>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <!-- PÁGINA INICIAL -->
+        <div id="home-page">
+            <section class="hero">
+                <div class="hero-text anim-slide-right">
+                    <span class="sub-badge">Nixszz Sensi</span>
+                    <h1>Mira precisa, tendo uma <span>vantagem absoluta</span></h1>
+                    <p>A NIXSZZ SENSI é líder no mercado de CHEATS, variedade incomparável de produtos digitais com cheats de preços acessíveis e qualidade impecável.</p>
+                    <a href="#categorias" class="btn-primary"><i class="fa-solid fa-bag-shopping"></i> Ver Produtos <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="hero-image anim-fade delay-1">
+                    <div class="big-n">N</div>
+                </div>
+            </section>
+
+            <div class="benefits-wrapper">
+                <div class="benefits anim-slide-up delay-1">
+                    <div class="benefit-item">
+                        <i class="fa-solid fa-shield-check"></i>
+                        <div>
+                            <h4>7 DIAS DE GARANTIA</h4>
+                            <p>Satisfação garantida ou seu dinheiro de volta</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fa-solid fa-bolt"></i>
+                        <div>
+                            <h4>ENTREGA AUTOMÁTICA</h4>
+                            <p>Receba seu produto imediatamente</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fa-solid fa-tag"></i>
+                        <div>
+                            <h4>ATÉ 70% OFF</h4>
+                            <p>Descontos imperdíveis em todos os produtos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="categories-section" id="categorias">
+                <div class="section-header anim-slide-up delay-2">
+                    <div>
+                        <span class="sub-badge">Nossas Categorias</span>
+                        <h2>Categorias Populares</h2>
+                    </div>
+                    <a href="#categorias" class="btn-outline" style="text-decoration:none;">Ver Todas <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="categories-grid">
+                    <div class="cat-card anim-slide-up delay-1" onclick="abrirLoja('sensi')">
+                        <div class="cat-icon-wrap"><i class="fa-solid fa-crosshairs"></i></div>
+                        <h3>Sensi</h3>
+                        <p>As melhores sensis para subir capa</p>
+                        <div class="cat-badge">+25 Produtos</div>
+                    </div>
+                    <div class="cat-card anim-slide-up delay-2" onclick="abrirLoja('regedit')">
+                        <div class="cat-icon-wrap"><i class="fa-solid fa-skull"></i></div>
+                        <h3>Regedit</h3>
+                        <p>Regedits otimizadas para máximo desempenho</p>
+                        <div class="cat-badge">+15 Produtos</div>
+                    </div>
+                    <div class="cat-card anim-slide-up delay-3" onclick="abrirLoja('otimizacoes')">
+                        <div class="cat-icon-wrap"><i class="fa-solid fa-gear"></i></div>
+                        <h3>Otimizações</h3>
+                        <p>Otimizações para PC e dispositivos móveis</p>
+                        <div class="cat-badge">+20 Produtos</div>
+                    </div>
+                    <div class="cat-card anim-slide-up delay-4" onclick="abrirLoja('ios')" style="border-color: var(--primary);">
+                        <div class="cat-icon-wrap"><i class="fa-brands fa-apple"></i></div>
+                        <h3>Bypass IOS</h3>
+                        <p>Bypasses atualizados e 100% seguros</p>
+                        <div class="cat-badge">+10 Produtos</div>
+                    </div>
+                    <div class="cat-card anim-slide-up delay-4" onclick="abrirLoja('android')" style="border-color: var(--primary);">
+                        <div class="cat-icon-wrap"><i class="fa-brands fa-android"></i></div>
+                        <h3>Bypass Android</h3>
+                        <p>Bypasses atualizados e 100% seguros</p>
+                        <div class="cat-badge">+10 Produtos</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="como-funciona" class="info-section">
+                <h2>COMO FUNCIONA</h2>
+                <p style="color: var(--text-gray);">Escolha seu produto, efetue o pagamento via Pix ou Cartão e receba o acesso automático no seu e-mail!</p>
+            </section>
+            <section id="depoimentos" class="info-section">
+                <h2>DEPOIMENTOS</h2>
+                <p style="color: var(--text-gray);">Mais de 10.000 clientes satisfeitos em todo o Brasil.</p>
+            </section>
+            <section id="suporte" class="info-section">
+                <h2>SUPORTE 24/7</h2>
+                <p style="color: var(--text-gray);">Nossa equipe está pronta para te ajudar a qualquer momento via WhatsApp.</p>
+            </section>
+        </div>
+
+        <!-- PÁGINA DE PRODUTOS -->
+        <div id="produtos-page">
+            <button onclick="voltarHome()" class="btn-outline" style="margin-bottom: 30px; border-color: var(--primary); color: var(--primary);"><i class="fa-solid fa-arrow-left"></i> Voltar ao Início</button>
+            
+            <div id="secao-sensi" style="display: none;" class="produto-categoria">
+                <div class="divider-container"><span>SENSI VIP</span></div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div class="product-card">
+                        <div class="product-badge"><i class="fa-solid fa-crosshairs"></i> Capa Garantido</div>
+                        <h3>PACK SENSI VIP FULL</h3>
+                        <p style="font-size: 2rem; margin: 15px 0; font-weight: 900;">R$ 19,90</p>
+                        <button class="btn-comprar" onclick="comprar('PACK SENSI VIP FULL', 'R$ 19,90')"><i class="fa-solid fa-cart-plus"></i> Comprar agora</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="secao-regedit" style="display: none;" class="produto-categoria">
+                <div class="divider-container"><span>REGEDIT VIP</span></div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div class="product-card">
+                        <div class="product-badge"><i class="fa-solid fa-skull"></i> Auxílio de Mira</div>
+                        <h3>REGEDIT XIT 100% HS</h3>
+                        <p style="font-size: 2rem; margin: 15px 0; font-weight: 900;">R$ 25,00</p>
+                        <button class="btn-comprar" onclick="comprar('REGEDIT XIT 100% HS', 'R$ 25,00')"><i class="fa-solid fa-cart-plus"></i> Comprar agora</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="secao-otimizacoes" style="display: none;" class="produto-categoria">
+                <div class="divider-container"><span>OTIMIZADORES</span></div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div class="product-card">
+                        <div class="product-badge"><i class="fa-solid fa-gear"></i> Zero Lag</div>
+                        <h3>OTIMIZADOR LISO (MOBILE/PC)</h3>
+                        <p style="font-size: 2rem; margin: 15px 0; font-weight: 900;">R$ 15,00</p>
+                        <button class="btn-comprar" onclick="comprar('OTIMIZADOR LISO', 'R$ 15,00')"><i class="fa-solid fa-cart-plus"></i> Comprar agora</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="secao-ios" style="display: none;" class="produto-categoria">
+                <div class="divider-container"><span>BYPASS IOS</span></div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div class="product-card">
+                        <div class="product-badge"><i class="fa-brands fa-apple"></i> 100% Bypass</div>
+                        <h3>PROXY IOS 100% BYPAS</h3>
+                        <p style="font-size: 2rem; margin: 15px 0; font-weight: 900;">R$ 32,99</p>
+                        <button class="btn-comprar" onclick="comprar('PROXY IOS 100% BYPAS', 'R$ 32,99')"><i class="fa-solid fa-cart-plus"></i> Comprar agora</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="secao-android" style="display: none;" class="produto-categoria">
+                <div class="divider-container"><span>BYPASS ANDROID</span></div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div class="product-card">
+                        <div class="product-badge"><i class="fa-brands fa-android"></i> 100% Bypass</div>
+                        <h3>PROXY ANDROID 100% BYPAS</h3>
+                        <p style="font-size: 2rem; margin: 15px 0; font-weight: 900;">R$ 32,99</p>
+                        <button class="btn-comprar" onclick="comprar('PROXY ANDROID 100% BYPAS', 'R$ 32,99')"><i class="fa-solid fa-cart-plus"></i> Comprar agora</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function abrirLoja(plataforma) { 
+            document.getElementById('home-page').style.display = 'none'; 
+            document.getElementById('produtos-page').style.display = 'block'; 
+            window.scrollTo(0,0); 
+
+            let categorias = document.getElementsByClassName('produto-categoria');
+            for(let i = 0; i < categorias.length; i++) {
+                categorias[i].style.display = 'none';
+            }
+
+            if(document.getElementById('secao-' + plataforma)) {
+                document.getElementById('secao-' + plataforma).style.display = 'block';
+            }
+        }
+
+        function voltarHome() { 
+            document.getElementById('produtos-page').style.display = 'none'; 
+            document.getElementById('home-page').style.display = 'block'; 
+        }
+
+        function comprar(prod, preco) { 
+            window.open(`https://wa.me/559292238368?text=Olá! Vim pelo site NIXSZZ SENSI e tenho interesse no ${prod} por ${preco}.`, '_blank'); 
+        }
+    </script>
+</body>
+</html>
